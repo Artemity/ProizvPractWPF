@@ -1,0 +1,68 @@
+﻿<Window x:Class="практикаПроиз.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:практикаПроиз"
+        mc:Ignorable="d"
+       Title="Спортивная база данных" Height="650" Width="1100"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Text="🏆 Спортсмены" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <!-- Поиск -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="🔍 Поиск по фамилии:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <TextBox x:Name="txtSearch" Width="250" TextChanged="txtSearch_TextChanged"/>
+            <Button Content="✕" Width="30" Margin="5,0,0,0" Click="btnClearSearch_Click"/>
+        </StackPanel>
+
+        <!-- DataGrid с данными спортсменов -->
+        <DataGrid x:Name="dgAthletes" Grid.Row="2" Margin="0,0,0,10"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single" CanUserAddRows="False"
+                  HeadersVisibility="Column">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding AthleteId}" Width="50"/>
+                <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" Width="150"/>
+                <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}" Width="120"/>
+                <DataGridTextColumn Header="Отчество" Binding="{Binding Patronymic}" Width="120"/>
+                <DataGridTextColumn Header="Год рожд." Binding="{Binding BirthYear}" Width="80"/>
+                <DataGridTextColumn Header="Команда" Binding="{Binding Team}" Width="150"/>
+                <DataGridTextColumn Header="Разряд" Binding="{Binding SportRank}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Кнопки CRUD -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,10">
+            <Button Content="➕ Добавить" Click="btnAdd_Click" Width="120" Margin="5" Background="#4CAF50" Foreground="White"/>
+            <Button Content="✏️ Редактировать" Click="btnEdit_Click" Width="120" Margin="5" Background="#2196F3" Foreground="White"/>
+            <Button Content="🗑️ Удалить" Click="btnDelete_Click" Width="120" Margin="5" Background="#f44336" Foreground="White"/>
+            <Button Content="🔄 Обновить" Click="btnRefresh_Click" Width="120" Margin="5"/>
+        </StackPanel>
+
+        <!-- Специальные запросы -->
+        <Expander Grid.Row="4" Header="📋 Запросы по заданию" IsExpanded="False" Margin="0,5,0,0">
+            <StackPanel Margin="5">
+                <WrapPanel HorizontalAlignment="Center">
+                    <Button Content="1. Чемпионат Киева 2000 (шахматы)" Click="btnQuery1_Click" Margin="5" Width="220"/>
+                    <Button Content="2. Спортсмены в >3 видах спорта" Click="btnQuery2_Click" Margin="5" Width="220"/>
+                    <Button Content="3. Превысившие мировые рекорды" Click="btnQuery3_Click" Margin="5" Width="220"/>
+                    <Button Content="4. Лучший результат Караваева (бег)" Click="btnQuery4_Click" Margin="5" Width="220"/>
+                </WrapPanel>
+                <DataGrid x:Name="dgQueryResults" Margin="0,10,0,0" MaxHeight="250" 
+                          AutoGenerateColumns="True" IsReadOnly="True" Visibility="Collapsed"/>
+            </StackPanel>
+        </Expander>
+    </Grid>
+</Window>
